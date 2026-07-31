@@ -100,7 +100,7 @@
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1.5rem;
             margin-bottom: 3.5rem;
         }
@@ -109,10 +109,11 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 1.25rem;
+            padding: 1rem;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            flex-direction: row;
+            gap: 1rem;
+            align-items: center;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -121,21 +122,41 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
 
+        .item-thumb {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background-color: var(--border-color);
+        }
+
+        .item-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+            min-width: 0;
+        }
+
         .item-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .item-name {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 700;
             color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .item-price {
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: var(--accent-color);
             white-space: nowrap;
@@ -144,7 +165,18 @@
 
         .item-desc {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 480px) {
+            .menu-item {
+                flex-direction: row;
+            }
+            .item-thumb {
+                width: 70px;
+                height: 70px;
+            }
         }
 
         footer {
@@ -182,32 +214,44 @@
             <h2 class="section-title">Taco</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Beef Taco (4 Pcs)</span>
-                        <span class="item-price">Tk 699</span>
+                    <img src="./static/images/menu/taco/beef_taco.jpg" alt="Beef Taco" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Beef Taco (4 Pcs)</span>
+                            <span class="item-price">Tk 699</span>
+                        </div>
+                        <p class="item-desc">Savory and crispy. Teriyaki beef with fried nori.</p>
                     </div>
-                    <p class="item-desc">Savory and crispy. Teriyaki beef with fried nori.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Shrimp Taco (4 Pcs)</span>
-                        <span class="item-price">Tk 679</span>
+                    <img src="./static/images/menu/taco/shrimp_tako.jpg" alt="Shrimp Taco" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Shrimp Taco (4 Pcs)</span>
+                            <span class="item-price">Tk 679</span>
+                        </div>
+                        <p class="item-desc">Golden and creamy. Fried shrimp with seasoned rice.</p>
                     </div>
-                    <p class="item-desc">Golden and creamy. Fried shrimp with seasoned rice.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salmon Taco (4 Pcs)</span>
-                        <span class="item-price">Tk 899</span>
+                    <img src="./static/images/menu/taco/salmon-tacco.jpg" alt="Salmon Taco" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salmon Taco (4 Pcs)</span>
+                            <span class="item-price">Tk 899</span>
+                        </div>
+                        <p class="item-desc">Fiery and rich. Marinated salmon in a nori shell.</p>
                     </div>
-                    <p class="item-desc">Fiery and rich. Marinated salmon in a nori shell.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Crab Taco (4 Pcs)</span>
-                        <span class="item-price">Tk 599</span>
+                    <img src="./static/images/menu/taco/crab_taco.jpg" alt="Crab Taco" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Crab Taco (4 Pcs)</span>
+                            <span class="item-price">Tk 599</span>
+                        </div>
+                        <p class="item-desc">Creamy and crunchy. Shredded crab stick with mayo in a nori shell.</p>
                     </div>
-                    <p class="item-desc">Creamy and crunchy. Shredded crab stick with mayo in a nori shell.</p>
                 </div>
             </div>
         </section>
@@ -217,109 +261,154 @@
             <h2 class="section-title">Maki</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Balachao Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 699</span>
+                    <img src="./static/images/menu/maki/balachao_roll.jpg" alt="Balachao Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Balachao Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 699</span>
+                        </div>
+                        <p class="item-desc">Rich and savory. Balachao with creamy mayo.</p>
                     </div>
-                    <p class="item-desc">Rich and savory. Balachao with creamy mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Vegetable Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 449</span>
+                    <img src="./static/images/menu/maki/vegitable_roll.jpg" alt="Vegetable Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Vegetable Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 449</span>
+                        </div>
+                        <p class="item-desc">Light and fresh. Cucumber and carrot.</p>
                     </div>
-                    <p class="item-desc">Light and fresh. Cucumber and carrot.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Kappa Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 449</span>
+                    <img src="./static/images/menu/maki/KappaMakiRoll.png" alt="Kappa Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Kappa Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 449</span>
+                        </div>
+                        <p class="item-desc">Smooth and creamy. Cream cheese with cucumber.</p>
                     </div>
-                    <p class="item-desc">Smooth and creamy. Cream cheese with cucumber.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Shrimp Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/maki/shrimp_roll.jpg" alt="Shrimp Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Shrimp Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Crispy and creamy. Fried shrimp with avocado.</p>
                     </div>
-                    <p class="item-desc">Crispy and creamy. Fried shrimp with avocado.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">California Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/maki/california_roll.jpg" alt="California Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">California Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Smooth and satisfying. Crab stick with creamy mayo.</p>
                     </div>
-                    <p class="item-desc">Smooth and satisfying. Crab stick with creamy mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salmon Avocado Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 749</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Salmon Avocado Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salmon Avocado Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 749</span>
+                        </div>
+                        <p class="item-desc">Buttery and smooth. Fresh salmon with avocado.</p>
                     </div>
-                    <p class="item-desc">Buttery and smooth. Fresh salmon with avocado.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Spicy Salmon Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 749</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Spicy Salmon Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Spicy Salmon Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 749</span>
+                        </div>
+                        <p class="item-desc">Spicy and bold. Fresh salmon with spicy mayo.</p>
                     </div>
-                    <p class="item-desc">Spicy and bold. Fresh salmon with spicy mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Philadelphia Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 749</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Philadelphia Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Philadelphia Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 749</span>
+                        </div>
+                        <p class="item-desc">Smoky and creamy. Smoked salmon with avocado.</p>
                     </div>
-                    <p class="item-desc">Smoky and creamy. Smoked salmon with avocado.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Ninja Sakura Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 849</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Ninja Sakura Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Ninja Sakura Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 849</span>
+                        </div>
+                        <p class="item-desc">Rich and premium. Salmon, tuna & cream cheese.</p>
                     </div>
-                    <p class="item-desc">Rich and premium. Salmon, tuna & cream cheese.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salamango Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 999</span>
+                    <img src="./static/images/menu/maki/salamango_roll.jpg" alt="Salamango Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salamango Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 999</span>
+                        </div>
+                        <p class="item-desc">Rich and sweet. Smoked salmon with mango.</p>
                     </div>
-                    <p class="item-desc">Rich and sweet. Smoked salmon with mango.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Rock 'N Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 679</span>
+                    <img src="./static/images/menu/maki/ROCK'NROLL.jpg" alt="Rock 'N Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Rock 'N Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 679</span>
+                        </div>
+                        <p class="item-desc">Crunchy and fun. Crispy crab with spicy mayo.</p>
                     </div>
-                    <p class="item-desc">Crunchy and fun. Crispy crab with spicy mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Spicy Tuna Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 749</span>
+                    <img src="./static/images/menu/maki/spicy_tuna_roll.jpg" alt="Spicy Tuna Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Spicy Tuna Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 749</span>
+                        </div>
+                        <p class="item-desc">Fresh and fiery. Tuna with creamy spicy mayo.</p>
                     </div>
-                    <p class="item-desc">Fresh and fiery. Tuna with creamy spicy mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Fry Calamari Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/maki/fry_calamari_roll.jpg" alt="Fry Calamari Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fry Calamari Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Crispy and spicy. Fried calamari with jalapeño.</p>
                     </div>
-                    <p class="item-desc">Crispy and spicy. Fried calamari with jalapeño.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Boston Maki Roll (8 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/maki/boston_roll.jpg" alt="Boston Maki Roll" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Boston Maki Roll (8 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Rich and crispy. Fried shrimp with cream cheese.</p>
                     </div>
-                    <p class="item-desc">Rich and crispy. Fried shrimp with cream cheese.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Masago Temaki (1 Pc)</span>
-                        <span class="item-price">Tk 379</span>
+                    <img src="./static/images/menu/maki/masago_temaki.jpg" alt="Masago Temaki" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Masago Temaki (1 Pc)</span>
+                            <span class="item-price">Tk 379</span>
+                        </div>
+                        <p class="item-desc">Crisp and flavorful. Crab stick with crunchy masago.</p>
                     </div>
-                    <p class="item-desc">Crisp and flavorful. Crab stick with crunchy masago.</p>
                 </div>
             </div>
         </section>
@@ -330,32 +419,44 @@
             <p class="section-desc">Hand-pressed bite-sized rice topped with fish or seafood.</p>
             <div class="menu-grid">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salmon Nigiri (4 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/nigiri/salmon_nigiri.jpg" alt="Salmon Nigiri" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salmon Nigiri (4 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Buttery and fresh. Raw salmon with delicate wasabi.</p>
                     </div>
-                    <p class="item-desc">Buttery and fresh. Raw salmon with delicate wasabi.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Tuna Nigiri (4 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/nigiri/tuna_nigiri.jpg" alt="Tuna Nigiri" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Tuna Nigiri (4 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Pure and clean. Premium tuna with lightly seasoned rice.</p>
                     </div>
-                    <p class="item-desc">Pure and clean. Premium tuna with lightly seasoned rice.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Ebi Nigiri (4 Pcs)</span>
-                        <span class="item-price">Tk 599</span>
+                    <img src="./static/images/menu/nigiri/ebi-nigiri.jpeg" alt="Ebi Nigiri" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Ebi Nigiri (4 Pcs)</span>
+                            <span class="item-price">Tk 599</span>
+                        </div>
+                        <p class="item-desc">Tender and classic. Cooked whole shrimp over sushi rice.</p>
                     </div>
-                    <p class="item-desc">Tender and classic. Cooked whole shrimp over sushi rice.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Kani Nigiri (4 Pcs)</span>
-                        <span class="item-price">Tk 499</span>
+                    <img src="./static/images/menu/nigiri/crab_nigiri.jpg" alt="Kani Nigiri" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Kani Nigiri (4 Pcs)</span>
+                            <span class="item-price">Tk 499</span>
+                        </div>
+                        <p class="item-desc">Sweet and delicate. Hand-pressed crab stick with wasabi.</p>
                     </div>
-                    <p class="item-desc">Sweet and delicate. Hand-pressed crab stick with wasabi.</p>
                 </div>
             </div>
         </section>
@@ -366,32 +467,44 @@
             <p class="section-desc">Elegant boat-shaped sushi wrapped in crisp nori and overflowing with your favorite signature toppings, fresh seafood, and rich mayo blends.</p>
             <div class="menu-grid">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Masago Gunkan (4 Pcs)</span>
-                        <span class="item-price">Tk 649</span>
+                    <img src="./static/images/menu/gunkan/masago_gunkan.jpg" alt="Masago Gunkan" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Masago Gunkan (4 Pcs)</span>
+                            <span class="item-price">Tk 649</span>
+                        </div>
+                        <p class="item-desc">Crunchy and savory. Masago with creamy mayo in nori.</p>
                     </div>
-                    <p class="item-desc">Crunchy and savory. Masago with creamy mayo in nori.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Negitoro Gunkan (4 Pcs)</span>
-                        <span class="item-price">Tk 699</span>
+                    <img src="./static/images/menu/gunkan/nigitoro_gunkan.jpg" alt="Negitoro Gunkan" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Negitoro Gunkan (4 Pcs)</span>
+                            <span class="item-price">Tk 699</span>
+                        </div>
+                        <p class="item-desc">Rich and fresh. Minced tuna with green scallions.</p>
                     </div>
-                    <p class="item-desc">Rich and fresh. Minced tuna with green scallions.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salmon Gunkan (4 Pcs)</span>
-                        <span class="item-price">Tk 699</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Salmon Gunkan" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salmon Gunkan (4 Pcs)</span>
+                            <span class="item-price">Tk 699</span>
+                        </div>
+                        <p class="item-desc">Smooth and rich. Fresh salmon tossed in mayo.</p>
                     </div>
-                    <p class="item-desc">Smooth and rich. Fresh salmon tossed in mayo.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Shrimp Gunkan (4 Pcs)</span>
-                        <span class="item-price">Tk 549</span>
+                    <img src="./static/images/menu/gunkan/shrimp_gunkan.jpg" alt="Shrimp Gunkan" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Shrimp Gunkan (4 Pcs)</span>
+                            <span class="item-price">Tk 549</span>
+                        </div>
+                        <p class="item-desc">Crispy and creamy. Fried shrimp in a nori wrap.</p>
                     </div>
-                    <p class="item-desc">Crispy and creamy. Fried shrimp in a nori wrap.</p>
                 </div>
             </div>
         </section>
@@ -401,11 +514,14 @@
             <h2 class="section-title">Sashimi</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Salmon Sashimi (6 Pcs)</span>
-                        <span class="item-price">Tk 1,699</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Salmon Sashimi" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Salmon Sashimi (6 Pcs)</span>
+                            <span class="item-price">Tk 1,699</span>
+                        </div>
+                        <p class="item-desc">Melt-in-your-mouth. Fresh raw salmon paired with avocado.</p>
                     </div>
-                    <p class="item-desc">Melt-in-your-mouth. Fresh raw salmon paired with avocado.</p>
                 </div>
             </div>
         </section>
@@ -415,46 +531,64 @@
             <h2 class="section-title">Platters</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Assorted Sushi Platter (16 Pcs)</span>
-                        <span class="item-price">Tk 1,299</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Assorted Sushi Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Assorted Sushi Platter</span>
+                            <span class="item-price">Tk 1,299</span>
+                        </div>
+                        <p class="item-desc">A diverse selection showcasing our best rolls: 4 Pcs each of Calamari, Shrimp, California, and Philadelphia Maki</p>
                     </div>
-                    <p class="item-desc">A diverse selection showcasing our best rolls: 4 Pcs each of Calamari, Shrimp, California, and Philadelphia Maki</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Indulgence Sushi Platter (16 Pcs)</span>
-                        <span class="item-price">Tk 1,649</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Indulgence Sushi Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Indulgence Sushi Platter</span>
+                            <span class="item-price">Tk 1,649</span>
+                        </div>
+                        <p class="item-desc">Premium sampler. Spicy salmon, smoked salmon, ninja & balachao.</p>
                     </div>
-                    <p class="item-desc">Premium sampler. Spicy salmon, smoked salmon, ninja & balachao.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Assorted Nigiri Platter (8 Pcs)</span>
-                        <span class="item-price">Tk 1,099</span>
+                    <img src="./static/images/menu/platter/nigiri_platter.jpg" alt="Assorted Nigiri Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Assorted Nigiri Platter</span>
+                            <span class="item-price">Tk 1,099</span>
+                        </div>
+                        <p class="item-desc">Balanced gourmet sampler. Salmon, tuna, ebi, and kani.</p>
                     </div>
-                    <p class="item-desc">Balanced gourmet sampler. Salmon, tuna, ebi, and kani.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Gunkan Platter (6 Pcs)</span>
-                        <span class="item-price">Tk 1,149</span>
+                    <img src="./static/images/menu/platter/gunkan-platter.jpg" alt="Gunkan Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Gunkan Platter (6 Pcs)</span>
+                            <span class="item-price">Tk 1,149</span>
+                        </div>
+                        <p class="item-desc">Elegant battleship selection. Masago, negitoro, and shrimp.</p>
                     </div>
-                    <p class="item-desc">Elegant battleship selection. Masago, negitoro, and shrimp.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Assorted Taco Platter (6 Pcs)</span>
-                        <span class="item-price">Tk 999</span>
+                    <img src="./static/images/menu/platter/taco_platter.jpg" alt="Assorted Taco Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Assorted Taco Platter</span>
+                            <span class="item-price">Tk 999</span>
+                        </div>
+                        <p class="item-desc">Savory and varied. Two pieces each of beef, shrimp, and crab.</p>
                     </div>
-                    <p class="item-desc">Savory and varied. Two pieces each of beef, shrimp, and crab.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Masago Sushi Platter (11 Pcs)</span>
-                        <span class="item-price">Tk 1,149</span>
+                    <img src="./static/images/menu/platter/masago_platter.jpg" alt="Masago Sushi Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Masago Sushi Platter</span>
+                            <span class="item-price">Tk 1,149</span>
+                        </div>
+                        <p class="item-desc">Specialties: 8 Pcs Masago Maki Roll, 2 Pcs Masago Gunkan, and 1 Pc Masago Temaki hand roll</p>
                     </div>
-                    <p class="item-desc">Specialties: 8 Pcs Masago Maki Roll, 2 Pcs Masago Gunkan, and 1 Pc Masago Temaki hand roll</p>
                 </div>
             </div>
         </section>
@@ -464,11 +598,14 @@
             <h2 class="section-title">Boat</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Grand Sushi Boat (28 Pcs)</span>
-                        <span class="item-price">Tk 2,999</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Grand Sushi Boat" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Grand Sushi Boat (28 Pcs)</span>
+                            <span class="item-price">Tk 2,999</span>
+                        </div>
+                        <p class="item-desc">Spectacular party selection. Comprehensive mix of maki, nigiri & gunkan.</p>
                     </div>
-                    <p class="item-desc">Spectacular party selection. Comprehensive mix of maki, nigiri & gunkan.</p>
                 </div>
             </div>
         </section>
@@ -478,18 +615,24 @@
             <h2 class="section-title">Soup</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Miso Soup (1 Servings)</span>
-                        <span class="item-price">Tk 349</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Miso Soup" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Miso Soup (1 Servings)</span>
+                            <span class="item-price">Tk 349</span>
+                        </div>
+                        <p class="item-desc">Warm and comforting. Dashi broth with seaweed and tofu.</p>
                     </div>
-                    <p class="item-desc">Warm and comforting. Dashi broth with seaweed and tofu.</p>
                 </div>
                 <div class="menu-item">
-                    <div class="item-header">
-                        <span class="item-name">Clear Dashi Broth (1 Serving)</span>
-                        <span class="item-price">Tk 349</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Clear Dashi Broth" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Clear Dashi Broth</span>
+                            <span class="item-price">Tk 349</span>
+                        </div>
+                        <p class="item-desc">Delicate and pure. Crystal-clear kombu seaweed broth.</p>
                     </div>
-                    <p class="item-desc">Delicate and pure. Crystal-clear kombu seaweed broth.</p>
                 </div>
             </div>
         </section>
@@ -502,4 +645,3 @@
 
 </body>
 </html>
-
