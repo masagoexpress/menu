@@ -1,3 +1,8 @@
+Here is the updated `index.html` incorporating your new dumpling sections (**Steamed Dumplings**, **Deep Fried Dumplings**, and additional items under **Platters**).
+
+Since there are no local image assets for these new items in the `HighREG` folder, they use the optimized inline SVG fallback to maintain design consistency.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -193,7 +198,7 @@
 
     <header>
         <h1>Restaurant Menu</h1>
-        <p>Fresh & Authentic Japanese Specialties</p>
+        <p>Fresh & Authentic Asian Specialties</p>
     </header>
 
     <nav>
@@ -202,6 +207,8 @@
         <a href="#nigiri">Nigiri</a>
         <a href="#gunkan">Gunkan</a>
         <a href="#sashimi">Sashimi</a>
+        <a href="#steamed-dumplings">Steamed Dumplings</a>
+        <a href="#deep-fried-dumplings">Deep Fried Dumplings</a>
         <a href="#platters">Platters</a>
         <a href="#boat">Boat</a>
         <a href="#soup">Soup</a>
@@ -526,10 +533,141 @@
             </div>
         </section>
 
+        <!-- Steamed Dumplings -->
+        <section id="steamed-dumplings">
+            <h2 class="section-title">Steamed Dumplings</h2>
+            <div class="menu-grid" style="margin-top: 1.5rem;">
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Chicken Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Chicken Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Steamed dumplings filled with juicy seasoned chicken. Served with dipping sauce.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Beef Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Beef Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Steamed dumplings stuffed with flavorful minced beef.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Prawn Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Prawn Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Steamed dumplings filled with juicy prawn.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Chicken Siu Mai" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Chicken Siu Mai (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Classic steamed siu mai with seasoned chicken filling.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Beef Siu Mai" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Beef Siu Mai (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Steamed siu mai filled with savory minced beef.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Prawn Har Gow" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Prawn Har Gow (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Traditional steamed dumplings with sweet prawn filling.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Wontons in Chili Oil" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Wontons in Chili Oil (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Steamed wontons tossed in spicy garlic chili oil.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Fried Dumplings -->
+        <section id="deep-fried-dumplings">
+            <h2 class="section-title">Deep Fried Dumplings</h2>
+            <div class="menu-grid" style="margin-top: 1.5rem;">
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Fried Chicken Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fried Chicken Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Golden fried dumplings with juicy chicken filling.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Fried Beef Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fried Beef Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Crispy fried dumplings filled with seasoned beef.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Fried Prawn Gyoza" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fried Prawn Gyoza (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Golden crispy dumplings with juicy prawn filling.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Fried Beef Siu Mai" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fried Beef Siu Mai (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Crispy fried siu mai filled with savory beef.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Crab Rangoon" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Crab Rangoon (5 Pcs)</span>
+                        </div>
+                        <p class="item-desc">Crispy wontons filled with creamy crab.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Platters -->
         <section id="platters">
             <h2 class="section-title">Platters</h2>
             <div class="menu-grid" style="margin-top: 1.5rem;">
+                <div class="menu-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Assorted Dumpling Platter" class="item-thumb" loading="lazy">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Assorted Dumpling Platter (18 Pcs)</span>
+                        </div>
+                        <p class="item-desc">18 assorted dumplings featuring chicken, beef, and prawn favorites. Perfect for sharing.</p>
+                    </div>
+                </div>
                 <div class="menu-item">
                     <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='85' height='85' viewBox='0 0 85 85'%3E%3Crect width='100%25' height='100%25' fill='%23334155'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='10' dominant-baseline='middle' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Assorted Sushi Platter" class="item-thumb" loading="lazy">
                     <div class="item-content">
@@ -638,10 +776,12 @@
         </section>
 
         <footer>
-            <p>&copy; 2026 Japanese Restaurant Menu. Built for GitHub Pages.</p>
+            <p>&copy; 2026 Restaurant Menu. Built for GitHub Pages.</p>
         </footer>
 
     </div>
 
 </body>
 </html>
+
+```
